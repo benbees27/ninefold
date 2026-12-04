@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ninefold · sudoku that explains itself</title>
+<meta name="description" content="Sudoku with hints that name the technique and show the cells, and puzzles graded by the hardest technique they need.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Crect width='9' height='9' rx='1.5' fill='%23f5f2ea'/%3E%3Cpath d='M3 0v9M6 0v9M0 3h9M0 6h9' stroke='%231f1d1a' stroke-width='.5'/%3E%3Crect x='3' y='3' width='3' height='3' fill='%232b59c3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 9 9" width="20" height="20" aria-hidden="true"><path d="M3 0v9M6 0v9M0 3h9M0 6h9" stroke="currentColor" stroke-width=".6"/><rect x="3" y="3" width="3" height="3" fill="var(--accent)"/></svg>ninefold</div>
+  <label class="field"><span>Difficulty</span> <select id="level" aria-label="Difficulty"></select></label>
+  <button id="btn-new">New puzzle</button>
+  <button id="btn-daily" title="Everyone gets the same puzzle today">Daily</button>
+  <div class="grow"></div>
+  <button id="btn-import" class="quiet">Import</button>
+  <button id="btn-copy" class="quiet" title="Copy the puzzle as an 81-character string">Copy puzzle</button>
+</header>
+
+<main class="layout">
+  <div class="board-wrap"><div class="board" id="board" role="grid" aria-label="Sudoku grid"></div></div>
+
+  <aside class="side">
+    <div class="status">
+      <div><div class="level" id="lvl"></div><div class="sub" id="label"></div></div>
+      <div class="timer" id="timer" aria-label="Time">0:00</div>
+    </div>
+
+    <div class="pad" id="pad" aria-label="Digits"></div>
+
+    <div class="tools">
+      <button id="btn-notes" aria-pressed="false">Notes <kbd>N</kbd></button>
+      <button id="btn-erase">Erase</button>
+      <button id="btn-undo">Undo</button>
+      <button id="btn-fill" title="Pencil in every candidate">Fill notes</button>
+    </div>
+
+    <section class="hint" id="hint-box">
+      <button id="btn-hint" class="primary">Hint <kbd>H</kbd></button>
+      <div id="hint-card" class="card" hidden>
+        <div class="card-head"><span id="hint-tech"></span><span id="hint-lvl" class="sub"></span></div>
+        <p id="hint-text"></p>
+        <div class="card-actions"><button id="hint-apply" class="primary small">Apply</button><button id="hint-close" class="small">Dismiss</button></div>
+      </div>
+    </section>
+
+    <div class="done" id="done" hidden></div>
+  </aside>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlg-form">
+    <h2>Import a puzzle</h2>
+    <p class="sub">81 characters, row by row. Use 1–9 for clues and 0 or . for blanks.</p>
+    <textarea id="dlg-text" rows="4" spellcheck="false" aria-label="Puzzle string"></textarea>
+    <p class="error" id="dlg-err" role="alert"></p>
+    <div class="card-actions"><button value="cancel" formnovalidate>Cancel</button><button id="dlg-ok" class="primary" value="ok">Load</button></div>
+  </form>
+</dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

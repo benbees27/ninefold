@@ -1,0 +1,12 @@
+{
+  "name": "ninefold",
+  "version": "1.0.0",
+  "description": "Sudoku with hints that explain the technique, and puzzles graded by the hardest technique they need.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "python -m http.server 8801 --bind 127.0.0.1"
+  },
+  "license": "MIT"
+}
